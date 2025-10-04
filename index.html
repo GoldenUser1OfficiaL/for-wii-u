@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wii U Fidget Page</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 { margin-bottom: 20px; }
+
+  .button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    background-color: #0a84ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .button:hover {
+    background-color: #0066cc;
+  }
+
+  #draggableBox {
+    width: 100px;
+    height: 100px;
+    background-color: #ff0;
+    margin: 20px auto;
+    cursor: grab;
+    border-radius: 10px;
+  }
+
+  #fidgetSounds {
+    display: none;
+  }
+
+  .colorBox {
+    width: 50px;
+    height: 50px;
+    display: inline-block;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Wii U Fidget System</h1>
+
+<p>Click buttons, drag the square, or change colors!</p>
+
+<!-- Buttons -->
+<button class="button" onclick="playClick('click1')">Click Me!</button>
+<button class="button" onclick="playClick('click2')">Press Me!</button>
+
+<!-- Draggable Box -->
+<div id="draggableBox"></div>
+
+<!-- Color Changer Boxes -->
+<div>
+  <div class="colorBox" style="background-color: red;" onclick="changeBoxColor('red')"></div>
+  <div class="colorBox" style="background-color: green;" onclick="changeBoxColor('green')"></div>
+  <div class="colorBox" style="background-color: blue;" onclick="changeBoxColor('blue')"></div>
+  <div class="colorBox" style="background-color: yellow;" onclick="changeBoxColor('yellow')"></div>
+</div>
+
+<!-- Hidden Audio -->
+<audio id="click1" src="https://www.soundjay.com/button/beep-07.mp3"></audio>
+<audio id="click2" src="https://www.soundjay.com/button/beep-09.mp3"></audio>
+
+<script>
+  // Play click sound
+  function playClick(id) {
+    var audio = document.getElementById(id);
+    if(audio) {
+      audio.currentTime = 0;
+      audio.play();
+    }
+  }
+
+  // Change draggable box color
+  function changeBoxColor(color) {
+    var box = document.getElementById('draggableBox');
+    box.style.backgroundColor = color;
+    playClick('click1');
+  }
+
+  // Simple draggable box for Wii U touch / mouse
+  var box = document.getElementById('draggableBox');
+  var isDragging = false;
+  var offsetX, offsetY;
+
+  box.addEventListener('mousedown', function(e) {
+    isDragging = true;
+    offsetX = e.clientX - box.offsetLeft;
+    offsetY = e.clientY - box.offsetTop;
+    box.style.cursor = 'grabbing';
+  });
+
+  document.addEventListener('mouseup', function() {
+    isDragging = false;
+    box.style.cursor = 'grab';
+  });
+
+  document.addEventListener('mousemove', function(e) {
+    if(isDragging) {
+      box.style.left = (e.clientX - offsetX) + 'px';
+      box.style.top = (e.clientY - offsetY) + 'px';
+      box.style.position = 'absolute';
+    }
+  });
+
+  // Optional: touch support for Wii U GamePad
+  box.addEventListener('touchstart', function(e) {
+    isDragging = true;
+    var touch = e.touches[0];
+    offsetX = touch.clientX - box.offsetLeft;
+    offsetY = touch.clientY - box.offsetTop;
+    box.style.cursor = 'grabbing';
+  });
+
+  document.addEventListener('touchend', function() {
+    isDragging = false;
+    box.style.cursor = 'grab';
+  });
+
+  document.addEventListener('touchmove', function(e) {
+    if(isDragging) {
+      var touch = e.touches[0];
+      box.style.left = (touch.clientX - offsetX) + 'px';
+      box.style.top = (touch.clientY - offsetY) + 'px';
+      box.style.position = 'absolute';
+    }
+  });
+</script>
+
+</body>
+</html>
